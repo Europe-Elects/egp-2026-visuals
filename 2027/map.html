@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe votes in 2027: map</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+:root { --national: #0f5c2e; --regional: #4fa56a; --local: #b9dfc2; --indirect: #e3b341; --no-vote: #e4e3de; --sea: #f4f7f9; }
+@media (prefers-color-scheme: dark) { :root { --national: #1c7a40; --no-vote: #3a3a37; --sea: #1c1f21; } }
+#chart svg { display: block; width: 100%; height: auto; background: var(--sea); border-radius: 6px; }
+#chart text { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 17px; pointer-events: none; }
+.area { stroke: var(--surface); stroke-width: .7; }
+.area[tabindex] { cursor: pointer; } .area[tabindex]:hover { opacity: .8; }
+.area:focus { outline: none; } .area:focus-visible { stroke: var(--ink); stroke-width: 3; }
+.sw { width: 14px; height: 14px; border-radius: 3px; }
+.narrow .labels { display: none; } .hint { display: none; } .narrow .hint { display: block; }
+details { margin-top: 12px; } summary { cursor: pointer; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--grid); }
+td:first-child { white-space: nowrap; font-weight: 700; } td .muted { color: var(--ink-2); display: block; }
+.narrow td:first-child { white-space: normal; width: 92px; }
+</style>
+</head>
+<body>
+<h1>Europe votes in 2027</h1>
+<p class="sub">Colour shows the highest-level direct vote in each country or region</p>
+<div class="legend">
+  <span><i class="sw" style="background:var(--national)"></i>National parliament or president</span>
+  <span><i class="sw" style="background:var(--regional)"></i>Regional vote</span>
+  <span><i class="sw" style="background:var(--local)"></i>Local vote only</span>
+  <span><i class="sw" style="background:var(--indirect)"></i>Indirect presidential vote only</span>
+  <span><i class="sw" style="background:var(--no-vote)"></i>No major vote listed</span>
+</div>
+<p class="sub hint">Tap a country to see its votes.</p>
+<div class="chart" id="wrap"><div id="chart"></div><div class="tip" id="tip" role="status"></div></div>
+<details id="list"><summary>All votes by date</summary><table><thead><tr><th>Date</th><th>Vote</th></tr></thead><tbody></tbody></table></details>
+<p class="source">Dates not yet confirmed are shown as “to be announced”. Not shown: local elections in Great Britain (6 May). Source: Europe Elects election calendar, 28 December 2026. Boundaries: Natural Earth; Crimea is shown as part of Ukraine.</p>
+<script src="../lib/d3.min.js"></script>
+<script src="common.js"></script>
+<script>
+const wrap = document.getElementById('wrap'), tip = document.getElementById('tip');
+const parent_ = { 'England': 'United Kingdom', 'Scotland': 'United Kingdom', 'Wales': 'United Kingdom', 'Northern Ireland': 'United Kingdom' };
+Promise.all([d3.json('data/shapes.json'), d3.csv('data/areas.csv'), d3.csv('data/labels.csv'), d3.csv('data/votes.csv')]).then(([S, areas, labels, votes]) => {
+  const cat = new Map(areas.map(a => [a.area, a.vote])), by = d3.group(votes, v => v.country);
+  const fill = id => { const c = cat.get(id); return `var(--${!c || c === 'none' ? 'no-vote' : c})`; };
+  const s = d3.select('#chart').append('svg').attr('viewBox', `0 0 ${S.w} ${S.h}`).attr('role', 'group').attr('aria-label', 'Map of votes in Europe in 2027');
+  const tipRows = (c, i) => [[c, 1], ...by.get(c).slice(0, i).map(v => [`${v.date}: ${v.type}${v.where && v.where.length < 90 ? ' – ' + v.where : ''}`]), ...(by.get(c).length > i ? [[`+ ${by.get(c).length - i} more in the list below`]] : [])];
+  const wire = (el, c) => {
+    if (!by.has(c)) return;
+    el.attr('tabindex', 0).attr('role', 'img').attr('aria-label', `${c}: ` + by.get(c).map(v => `${v.type}, ${v.date}`).join('; '))
+      .on('pointermove pointerdown', ev => showTip(wrap, tip, ev.clientX, ev.clientY, tipRows(c, 7))).on('pointerleave blur', () => tip.style.opacity = 0)
+      .on('focus', function () { const b = this.getBoundingClientRect(); showTip(wrap, tip, b.left + b.width / 2, b.top + b.height / 2, tipRows(c, 7)); });
+  };
+  const seen = new Set(), g = s.append('g');
+  S.shapes.forEach(a => { const el = g.append('path').attr('class', 'area').attr('d', a.d).attr('fill', fill(a.id)); wire(el, a.country); if (seen.has(a.country)) el.attr('tabindex', el.attr('tabindex') === null ? null : -1); seen.add(a.country); });
+  const box = s.append('g'); box.append('rect').attr('x', 8).attr('y', S.h - 78).attr('width', 134).attr('height', 70).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
+  wire(box.append('path').attr('class', 'area').attr('d', S.canaries).attr('fill', fill('Spain: Canary Is.')), 'Spain');
+  const lab = s.append('g').attr('class', 'labels').attr('aria-hidden', 'true');
+  lab.append('text').attr('x', 10).attr('y', S.h - 84).style('font-size', '12px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Canary Islands');
+  labels.filter(l => l.point_x).forEach(l => lab.append('line').attr('x1', l.x).attr('y1', l.y).attr('x2', l.point_x).attr('y2', l.point_y).attr('stroke', 'var(--ink)').attr('pointer-events', 'none'));
+  Object.entries(S.dots).forEach(([n, p]) => wire(s.insert('circle', '.labels').attr('class', 'area').attr('cx', p[0]).attr('cy', p[1]).attr('r', 7).attr('fill', fill(n)).style('stroke-width', 2), n));
+  labels.forEach(l => {
+    const lines = [l.name, ...(l.point_x ? l.date : l.date.replace('to be announced', 'to be\nannounced')).split('\n')], n = lines.length, k = lab.append('g').attr('transform', `translate(${l.x},${l.y})`).attr('pointer-events', 'none');
+    const t = k.append('text').attr('text-anchor', 'middle');
+    lines.forEach((q, i) => t.append('tspan').attr('x', 0).attr('y', (i - (n - 1) / 2) * 18 + 6).text(q));
+    if (l.point_x) {
+      k.append('rect').attr('class', 'lb').attr('fill', 'var(--surface)').attr('stroke', 'var(--border)').lower(); t.attr('fill', 'var(--ink)');
+      const m = document.createElement('canvas').getContext('2d'); m.font = '700 17px Arial, Helvetica, sans-serif';
+      const w = Math.max(...lines.map(q => m.measureText(q).width)) + 10;
+      k.select('rect').attr('x', -w / 2).attr('width', w).attr('y', -n * 9 - 3).attr('height', n * 18 + 6);
+      lab.append('circle').attr('cx', l.point_x).attr('cy', l.point_y).attr('r', 2.5).attr('fill', 'var(--ink)').attr('pointer-events', 'none');
+    } else t.attr('fill', { Norway: '#0b0b0b', Spain: '#0b0b0b', Germany: '#0b0b0b' }[l.name] || '#fff');
+  });
+  const tr = d3.select('#list tbody').selectAll('tr').data(votes).join('tr');
+  tr.append('td').text(d => d.date); const td = tr.append('td'); td.append('span').text(d => `${d.country}: ${d.type}`); td.filter(d => d.where).append('span').attr('class', 'muted').text(d => d.where);
+  const size = () => document.body.classList.toggle('narrow', wrap.clientWidth < 680);
+  size(); new ResizeObserver(size).observe(wrap);
+});
+</script>
+</body>
+</html>

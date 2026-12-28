@@ -58,4 +58,38 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## 2027 visuals
+
+The `2027/` folder holds two charts for the article “From Paris to Podgorica: Europe's Greens in the Electoral Year 2027”. The 2026 pages and their addresses are unchanged.
+
+| Path | What it is |
+|---|---|
+| `2027/map.html` | Map of all 2027 votes, with a list by date |
+| `2027/polls.html` | Latest polls vs last election |
+| `2027/common.js` | Shared tooltip and height reporting |
+| `2027/data/areas.csv` | Map colour per area: `national`, `regional`, `local`, `indirect` or `none` |
+| `2027/data/labels.csv` | Labels on the map: text, position (`x`, `y`) and end of the pointer line |
+| `2027/data/votes.csv` | Votes shown in the tooltips and the list, in display order |
+| `2027/data/polls.csv` | Poll and last result per area; set `previous_alliance` or `poll_alliance` to `yes` for a diamond |
+| `2027/data/shapes.json` | Area outlines (Natural Earth 1:10m, simplified) |
+| `embed.js` | Optional script that fits the iframe height to the chart |
+
+When a date is confirmed, change it in both `votes.csv` and `labels.csv`.
+
+### Embedding with automatic height
+
+```html
+<iframe data-egp-visual src="https://europe-elects.github.io/egp-2026-visuals/2027/map.html"
+        title="Map: Europe votes in 2027"
+        style="width:100%;height:900px;border:0" loading="lazy"></iframe>
+
+<iframe data-egp-visual src="https://europe-elects.github.io/egp-2026-visuals/2027/polls.html"
+        title="Chart: Green parties' latest polls and last election results"
+        style="width:100%;height:800px;border:0" loading="lazy"></iframe>
+
+<script src="https://europe-elects.github.io/egp-2026-visuals/embed.js"></script>
+```
+
+If the site doesn't allow scripts, leave out the last line. The iframes then keep the fixed height and scroll if the content is taller.
+
 Map data: Natural Earth, public domain.
