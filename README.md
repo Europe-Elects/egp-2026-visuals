@@ -64,12 +64,13 @@ The `2027/` folder holds two charts for the article “From Paris to Podgorica: 
 
 | Path | What it is |
 |---|---|
-| `2027/map.html` | Map of all 2027 votes, with a list by date |
+| `2027/map.html` | Map of national and regional votes in 2027, with dots for local elections, with a list by date |
 | `2027/polls.html` | Latest polls vs last election |
 | `2027/common.js` | Shared tooltip and height reporting |
-| `2027/data/areas.csv` | Map colour per area: `vote` is `national`, `indirect`, `regional`, `local` or `none`; `also` adds stripes for a second vote (`regional` or `local`). Areas are written as `Country` or `Country: Region`, and region names must match `where` in `votes.csv` |
+| `2027/data/areas.csv` | Map colour per area: `vote` is `national`, `indirect`, `regional` or `none`; `also` set to `regional` adds stripes. Areas are written as `Country` or `Country: Region`, and region names must match `where` in `votes.csv` |
 | `2027/data/labels.csv` | Optional map labels, shown only at `map.html?labels=1`: text, position (`x`, `y`) and end of the pointer line |
 | `2027/data/votes.csv` | Votes shown in the tooltips and the list, in display order |
+| `2027/data/capitals.csv` | Position of the dot for countries with local elections; dates come from the `Local elections` rows in `votes.csv` |
 | `2027/data/polls.csv` | Poll and last result per area; set `previous_alliance` or `poll_alliance` to `yes` for a diamond |
 | `2027/data/shapes.json` | Area outlines (Natural Earth 1:10m, simplified) |
 | `embed.js` | Optional script that fits the iframe height to the chart |
