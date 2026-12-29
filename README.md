@@ -95,7 +95,7 @@ Readers can zoom with the buttons, a double-click, a pinch, or Ctrl/Cmd + mouse 
 
 ```html
 <iframe data-egp-visual src="https://europe-elects.github.io/egp-2026-visuals/2027/map.html"
-        title="Map: Europe votes in 2027"
+        title="Map: National parliamentary, presidential and regional elections in Europe, 2027"
         style="width:100%;height:900px;border:0" loading="lazy"></iframe>
 
 <iframe data-egp-visual src="https://europe-elects.github.io/egp-2026-visuals/2027/polls.html"

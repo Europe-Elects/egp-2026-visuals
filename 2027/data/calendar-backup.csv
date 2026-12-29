@@ -1,8 +1,8 @@
 Country,Specification,Type,Mode,Sequence,(Expected) Date,Date Status
 Czechia,Žďár nad Sázavou,national parliament (upper house) by-election,direct,first round (first day),8 January 2027,Confirmed
 Czechia,Žďár nad Sázavou,national parliament (upper house) by-election,direct,first round (second day),9 January 2027,Confirmed
-Czechia,Žďár nad Sázavou,national parliament (upper house) by-election,direct,potential second round (first day),15 January 2027,Not confirmed
-Czechia,Žďár nad Sázavou,national parliament (upper house) by-election,direct,potential second round (second day),16 January 2027,Not confirmed
+Czechia,Žďár nad Sázavou,national parliament (upper house) by-election,direct,potential second round (first day),15 January 2027,Confirmed
+Czechia,Žďár nad Sázavou,national parliament (upper house) by-election,direct,potential second round (second day),16 January 2027,Confirmed
 Germany,,head of state/presidential,indirect,multi-round single session,30 January 2027,Confirmed
 Switzerland,Appenzell Outer-Rhodes,regional government,direct,first round,28 February 2027,Confirmed
 Switzerland,Ban on Foie Gras Imports (Initiative),national referendum,direct,single vote,28 February 2027,Confirmed
@@ -13,9 +13,9 @@ Switzerland,Neuchâtel,regional government by-election,direct,first round,28 Feb
 Switzerland,Precedence of Collective Labour Agreements over Cantonal Minimum Wages (Amendment),national referendum,direct,single vote,28 February 2027,Confirmed
 Switzerland,Vaud,regional parliament (unicameral),direct,single vote,28 February 2027,Confirmed
 Switzerland,Vaud,regional government,direct,first round,28 February 2027,Confirmed
-San Marino,,head of state/presidential,indirect,multi-round single session,1 March 2027,Not confirmed
+San Marino,,head of state/presidential,indirect,multi-round single session,22 March 2027,Not confirmed
 Estonia,,national parliament (unicameral),direct,single vote,7 March 2027,Confirmed
-Liechtenstein,,local (nationwide),direct,first round,7 March 2027,Confirmed
+Liechtenstein,,local (nationwide),direct,first round,14 March 2027,Confirmed
 Lithuania,,local (nationwide),direct,first round,7 March 2027,Confirmed
 Netherlands,Drenthe,regional parliament (unicameral),direct,single vote,17 March 2027,Confirmed
 Netherlands,Flevoland,regional parliament (unicameral),direct,single vote,17 March 2027,Confirmed
@@ -30,11 +30,12 @@ Netherlands,South Holland,regional parliament (unicameral),direct,single vote,17
 Netherlands,Utrecht,regional parliament (unicameral),direct,single vote,17 March 2027,Confirmed
 Netherlands,Zeeland,regional parliament (unicameral),direct,single vote,17 March 2027,Confirmed
 Lithuania,,local (nationwide),direct,potential second round,21 March 2027,Confirmed
-Monaco,,local (nationwide),direct,single vote,21 March 2027,Confirmed
+Monaco,,local (nationwide),direct,first round,4 April 2027,Confirmed
+Monaco,,local (nationwide),direct,second round,11 April 2027,Confirmed
 Switzerland,Lucerne,regional parliament (unicameral),direct,single vote,21 March 2027,Confirmed
 Switzerland,Lucerne,regional government,direct,first round,21 March 2027,Confirmed
 Switzerland,Vaud,regional government,direct,potential second round,21 March 2027,Confirmed
-Andorra,,national parliament (unicameral),direct,single vote,1 April 2027,Not confirmed
+Andorra,,national parliament (unicameral),direct,single vote,4 April 2027,Not confirmed
 Switzerland,Appenzell Outer-Rhodes,regional parliament (unicameral),direct,first round,4 April 2027,Confirmed
 Switzerland,Appenzell Outer-Rhodes,regional government,direct,potential second round,4 April 2027,Confirmed
 Switzerland,Zurich,regional parliament (unicameral),direct,single vote,4 April 2027,Confirmed
@@ -49,8 +50,8 @@ Germany,Saarland,regional parliament (unicameral),direct,single vote,18 April 20
 Germany,Schleswig-Holstein,regional parliament (unicameral),direct,single vote,18 April 2027,Confirmed
 France,,head of state/presidential,direct,potential second round,25 April 2027,Confirmed
 Germany,North Rhine-Westfalia,regional parliament (unicameral),direct,single vote,25 April 2027,Confirmed
-Switzerland,(Appenzell Inner-Rhodes' single seat only),national parliament (upper house),direct,single vote,25 April 2027,Confirmed
-Switzerland,Appenzell Inner-Rhodes,regional government,direct,multi-round single session,25 April 2027,Not confirmed
+Switzerland,Appenzell Inner-Rhodes' single seat,national parliament (upper house),direct,single vote,25 April 2027,Confirmed
+Switzerland,Appenzell Inner-Rhodes,regional government,direct,multi-round single session,25 April 2027,Confirmed
 Albania,,local (nationwide),direct,single vote,9 May 2027,Confirmed
 Albania,,head of state/presidential,indirect,first round,1 May 2027,Not confirmed
 Switzerland,Appenzell Inner-Rhodes,regional parliament (unicameral),direct,first round,2 May 2027,Confirmed
@@ -76,10 +77,10 @@ Latvia,,head of state/presidential,indirect,multi-round single session,31 May 20
 Montenegro,,national parliament (unicameral),direct,single vote,6 June 2027,Not confirmed
 Switzerland,Basle-Country,regional government,direct,potential second round,6 June 2027,Confirmed
 Switzerland,Zurich,regional government,direct,potential second round,6 June 2027,Confirmed
-Italy,Rome,local (not nationwide but including the capital),direct,first round,15 June 2027,Not confirmed
-Italy,Rome,local (not nationwide but including the capital),direct,potential second round,22 June 2027,Not confirmed
+Italy,Rome,local (not nationwide but including the capital),direct,first round,6 June 2027,Not confirmed
+Italy,Rome,local (not nationwide but including the capital),direct,potential second round,13 June 2027,Not confirmed
 Greece,,national parliament (unicameral),direct,single vote,25 July 2027,Not confirmed
-San Marino,,head of state/presidential,indirect,multi-round single session,1 September 2027,Not confirmed
+San Marino,,head of state/presidential,indirect,multi-round single session,20 September 2027,Not confirmed
 Russian Federation,Adygea,head of region/presidential,indirect,single vote,12 September 2027,Confirmed
 Russian Federation,Buryatia,head of region/presidential,direct,single vote,12 September 2027,Confirmed
 Russian Federation,Karelia,head of region/presidential,direct,single vote,12 September 2027,Confirmed
@@ -118,24 +119,25 @@ Norway,Finnmark,regional parliament (unicameral),direct,single vote,13 September
 Slovakia,,national parliament (unicameral),direct,single vote,25 September 2027,Not confirmed
 Austria,Upper Austria,regional parliament (unicameral),direct,single vote,26 September 2027,Not confirmed
 Germany,Lower Saxony,regional parliament (unicameral),direct,single vote,26 September 2027,Confirmed
-Italy,Sicily,single vote regional parliament and president,direct,single vote,26 September 2027,Not confirmed
+Italy,Sicily,single vote regional parliament and president,direct,single vote,7 November 2027,Not confirmed
 Italy,,national parliament (lower house),direct,single vote,26 September 2027,Not confirmed
 Italy,,national parliament (upper house),direct,single vote,26 September 2027,Not confirmed
 Gibraltar,,dependent territory parliament (unicameral),direct,single vote,7 October 2027,Not confirmed
 Austria,Tyrol,regional parliament (unicameral),direct,single vote,10 October 2027,Not confirmed
-Svalbard,,dependent territory parliament (unicameral),direct,single vote,12 October 2027,Not confirmed
-Åland Islands,,dependent territory parliament (unicameral),direct,single vote,17 October 2027,Not confirmed
+Svalbard,,local (nationwide),direct,single vote,11 October 2027,Not confirmed
+Åland Islands,,dependent territory parliament (unicameral),direct,single vote,17 October 2027,Confirmed
 Åland Islands,,local (nationwide),direct,single vote,17 October 2027,Not confirmed
 Poland,,national parliament (lower house),direct,single vote,17 October 2027,Not confirmed
 Poland,,national parliament (upper house),direct,single vote,17 October 2027,Not confirmed
 Slovenia,,head of state/presidential,direct,first round,17 October 2027,Not confirmed
 Bulgaria,,local (nationwide),direct,first round,24 October 2027,Not confirmed
+Bulgaria,,local (nationwide),direct,potential second round,31 October 2027,Not confirmed
 Switzerland,,national parliament (lower house),direct,single vote,24 October 2027,Confirmed
 Switzerland,,national parliament (upper house),direct,first round,24 October 2027,Confirmed
-Moldova,North,regional parliament (unicameral),direct,single vote,31 October 2027,Not confirmed
-Moldova,Centre,regional parliament (unicameral),direct,single vote,31 October 2027,Not confirmed
-Moldova,South,regional parliament (unicameral),direct,single vote,31 October 2027,Not confirmed
-Slovenia,,head of state/presidential,direct,potential second round,31 October 2027,Not confirmed
+Moldova,North,regional parliament (unicameral),direct,single vote,7 November 2027,Not confirmed
+Moldova,Centre,regional parliament (unicameral),direct,single vote,7 November 2027,Not confirmed
+Moldova,South,regional parliament (unicameral),direct,single vote,7 November 2027,Not confirmed
+Slovenia,,head of state/presidential,direct,potential second round,7 November 2027,Not confirmed
 Moldova,,local (nationwide),direct,first round,7 November 2027,Not confirmed
 Switzerland,,national parliament (upper house),direct,potential second round,7 November 2027,Not confirmed
 Switzerland,,national parliament (upper house),direct,potential second round,14 November 2027,Not confirmed

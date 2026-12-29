@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Europe votes in 2027: map</title>
+<title>National parliamentary, presidential and regional elections in Europe, 2027: map</title>
 <link rel="stylesheet" href="../style.css">
 <style>
 :root { --national: #0f5c2e; --regional: #4fa56a; --indirect: #e3b341; --no-vote: #e4e3de; --sea: #f4f7f9; }
@@ -25,7 +25,7 @@
 </style>
 </head>
 <body>
-<h1>Europe votes in 2027</h1>
+<h1>National parliamentary, presidential and regional elections in Europe, 2027</h1>
 <p class="sub">Colour shows the highest-level vote in each country or region. Hover over or tap an area to see its votes.</p>
 <div class="legend">
   <span><i class="sw" style="background:var(--national)"></i>National, direct</span>
@@ -37,7 +37,7 @@
 </div>
 
 <div class="chart" id="wrap"><div id="chart"></div><div class="zoom"><button id="in" aria-label="Zoom in" title="Zoom in">+</button><button id="out" aria-label="Zoom out" title="Zoom out" disabled>−</button><button id="reset" aria-label="Show the whole map" title="Show the whole map" disabled>⟲</button></div><div class="tip" id="tip" role="status"></div></div>
-<p class="source">Local elections are only mentioned if the entire capital elects new city councillors. <span id="sv">*Only Longyearbyen, Svalbard’s main town, elects a council; the rest of the archipelago does not vote. </span>Source: Europe Elects election calendar<span id="copy"></span>. Boundaries: Natural Earth.</p>
+<p class="source">Local elections are only mentioned if the entire capital elects new city councillors. Territories with their own ISO 3166-1 code are treated like countries. <span id="sv">*Only Longyearbyen, Svalbard’s main town, elects a council; the rest of the archipelago does not vote. </span>Source: Europe Elects election calendar<span id="copy"></span>. Boundaries: Natural Earth.</p>
 <script src="../lib/d3.min.js"></script>
 <script src="common.js"></script>
 <script src="sheet.js"></script>
@@ -64,7 +64,7 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   };
   const waiting = c => { const n = of(c).filter(v => v.kind === 'national' && v.direct && !v.by); return c in CONDITIONAL && n.length > 0 && n.every(v => v.date === TBA); };
   if (!Object.keys(CONDITIONAL).some(waiting)) document.getElementById('cond').remove();
-  const s = d3.select('#chart').append('svg').attr('viewBox', `0 0 ${S.w} ${S.h}`).attr('role', 'group').attr('aria-label', 'Map of votes in Europe in 2027');
+  const s = d3.select('#chart').append('svg').attr('viewBox', `0 0 ${S.w} ${S.h}`).attr('role', 'group').attr('aria-label', 'National parliamentary, presidential and regional elections in Europe, 2027');
   const defs = s.append('defs');
   [['national', 'regional'], ['indirect', 'regional'], ['waiting', 'no-vote', 'national']].forEach(([v, over, under = v]) => {
     const p = defs.append('pattern').attr('id', 'p-' + v).attr('width', 11).attr('height', 11).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
@@ -83,7 +83,7 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   const info = id => {
     const [c, reg] = id.split(': '), own = voting.get(id), all = of(c).filter(v => v.kind !== 'local');
     const national = all.filter(v => v.kind !== 'regional' || !v.where.length);
-    const list = own ? [...own.votes.map(v => line(v)), ...national.filter(v => !v.where.some(w => /single seat only/.test(w) && !w.startsWith(reg))).map(v => line(v, true))] : [...national.map(v => line(v, true)), ...(waiting(c) ? [CONDITIONAL[c]] : [])];
+    const list = own ? [...own.votes.map(v => line(v)), ...national.filter(v => !v.where.some(w => /single seat/i.test(w) && !w.startsWith(reg))).map(v => line(v, true))] : [...national.map(v => line(v, true)), ...(waiting(c) ? [CONDITIONAL[c]] : [])];
     return { title: own ? `${reg} (${c})` : c, none: all.length ? 'No national vote listed. Regional votes: see the coloured areas.' : 'No national or regional vote listed', list };
   };
   const rowsOf = ({ title, list, none }) => [[title, 1], ...(list.length ? list : [none]).map(t => [t])];
@@ -110,9 +110,11 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   const north = s.append('g').attr('class', 'inset'); north.append('rect').attr('x', 290).attr('y', 34).attr('width', 134).attr('height', 120).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
   wire(north.append('path').attr('class', 'area').attr('d', S.svalbard).attr('fill', col()), info('Svalbard'), 0);
   // Only Longyearbyen votes, not the whole archipelago: the town gets the colour, the rest stays grey, and a footnote explains it.
-  if (level('Svalbard')) wire(north.append('circle').attr('class', 'area').attr('cx', 332.7).attr('cy', 105.6).attr('r', 8).attr('fill', fill('Svalbard')).style('stroke-width', 2), { ...info('Svalbard'), title: 'Longyearbyen (Svalbard)' }, 0);
+  // Works whether the sheet lists it as a local or a territorial election: black dot for local, coloured dot otherwise.
+  const sv = of('Svalbard').length > 0, svLocal = locals('Svalbard').length > 0;
+  if (sv) wire(north.append('circle').attr('class', svLocal ? 'cap' : 'area').attr('cx', 332.7).attr('cy', 105.6).attr('r', 8).attr('fill', svLocal ? null : fill('Svalbard')).style('stroke-width', 2), { ...info('Svalbard'), list: of('Svalbard').map(v => line(v)), title: 'Longyearbyen (Svalbard)' }, 0);
   else document.getElementById('sv').remove();
-  north.append('text').attr('x', 292).attr('y', 28).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text(level('Svalbard') ? 'Svalbard*' : 'Svalbard');
+  north.append('text').attr('x', 292).attr('y', 28).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text(sv ? 'Svalbard*' : 'Svalbard');
   box.append('text').attr('x', 10).attr('y', S.h - 84).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Canary Islands');
   // Label dates come from the calendar too: all votes in the country whose type starts with one of the listed types.
   labels.forEach(l => {
