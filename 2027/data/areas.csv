@@ -1,75 +1,105 @@
-area,vote,also,euco
-Albania,indirect,local,
-Andorra,national,local,
-Austria: Oberösterreich,regional,,
-Austria: Tirol,regional,,
-Bulgaria,local,,
-England,none,,
-Estonia,national,,yes
-Finland,national,,yes
-France,national,,yes
-Germany,indirect,,
-Germany: Bremen,indirect,regional,
-Germany: Niedersachsen,indirect,regional,
-Germany: Nordrhein-Westfalen,indirect,regional,
-Germany: Saarland,indirect,regional,
-Germany: Schleswig-Holstein,indirect,regional,
-Gibraltar,regional,,
-Greece,national,,yes
-Italy,national,,yes
-Italy: Sicily,national,regional,yes
-Latvia,indirect,,
-Liechtenstein,local,,
-Lithuania,local,,
-Moldova: Gagauzia,local,,
-Moldova: regions,regional,,
-Monaco,local,,
-Montenegro,national,,
-Netherlands,indirect,regional,
-Northern Ireland,regional,,
-Norway,regional,,
-Poland,national,,yes
-Russia: Arkhangelsk,regional,,
-Russia: Ivanovo,regional,,
-Russia: Kaliningrad,regional,,
-Russia: Karelia,regional,,
-Russia: Moscow,regional,,
-Russia: Novgorod,regional,,
-Russia: Oryol,regional,,
-Russia: Republic of Adygea,regional,,
-Russia: Ryazan,regional,,
-Russia: Saint Petersburg,regional,,
-Russia: Saratov,regional,,
-Russia: Smolensk,regional,,
-Russia: Vladimir,regional,,
-Russia: Vologda,regional,,
-Russia: Yaroslavl,regional,,
-San Marino,indirect,,
-Scotland,none,,
-Serbia: Vojvodina,regional,,
-Slovakia,national,,yes
-Slovenia,national,,
-Spain,local,,
-Spain: Asturias,regional,,
-Spain: Canary Is.,regional,,
-Spain: Cantabria,regional,,
-Spain: Castilla-La Mancha,regional,,
-Spain: Ceuta,regional,,
-Spain: Foral de Navarra,regional,,
-Spain: Islas Baleares,regional,,
-Spain: La Rioja,regional,,
-Spain: Madrid,regional,,
-Spain: Melilla,regional,,
-Spain: Murcia,regional,,
-Spain: Valenciana,regional,,
-Switzerland,national,,
-Switzerland: Appenzell Inner-Rhodes,national,regional,
-Switzerland: Appenzell Outer-Rhodes,national,regional,
-Switzerland: Basle-Country,national,regional,
-Switzerland: Lucerne,national,regional,
-Switzerland: Ticino,national,regional,
-Switzerland: Vaud,national,regional,
-Switzerland: Zurich,national,regional,
-Ukraine,national,,
-Wales,none,,
-Åland Islands,regional,,
+area,vote,also
+Albania,indirect,local
+Andorra,national,local
+Austria: Tyrol,regional,
+Austria: Upper Austria,regional,
+Bulgaria,local,
+Estonia,national,
+Finland,national,
+France,national,
+Germany,indirect,
+Germany: Bremen,indirect,regional
+Germany: Lower Saxony,indirect,regional
+Germany: North Rhine-Westphalia,indirect,regional
+Germany: Saarland,indirect,regional
+Germany: Schleswig-Holstein,indirect,regional
+Gibraltar,regional,
+Greece,national,
+Italy,national,
+Italy: Sicily,national,regional
+Latvia,indirect,
+Liechtenstein,local,
+Lithuania,local,
+Moldova: Bălți,regional,
+Moldova: Centre,regional,
+Moldova: Chișinău,regional,
+Moldova: Gagauzia,local,
+Moldova: North,regional,
+Moldova: South,regional,
+Moldova: Taraclia,regional,
+Monaco,local,
+Montenegro,national,
+Netherlands: Drenthe,indirect,regional
+Netherlands: Flevoland,indirect,regional
+Netherlands: Friesland,indirect,regional
+Netherlands: Gelderland,indirect,regional
+Netherlands: Groningen,indirect,regional
+Netherlands: Limburg,indirect,regional
+Netherlands: North Brabant,indirect,regional
+Netherlands: North Holland,indirect,regional
+Netherlands: Overijssel,indirect,regional
+Netherlands: South Holland,indirect,regional
+Netherlands: Utrecht,indirect,regional
+Netherlands: Zeeland,indirect,regional
+Norway: Agder,regional,
+Norway: Akershus,regional,
+Norway: Buskerud,regional,
+Norway: Finnmark,regional,
+Norway: Innlandet,regional,
+Norway: Møre og Romsdal,regional,
+Norway: Nordland,regional,
+Norway: Oslo,regional,
+Norway: Rogaland,regional,
+Norway: Telemark,regional,
+Norway: Troms,regional,
+Norway: Trøndelag,regional,
+Norway: Vestfold,regional,
+Norway: Vestland,regional,
+Norway: Østfold,regional,
+Poland,national,
+Russian Federation: Adygea,regional,
+Russian Federation: Arkhangelsk Oblast,regional,
+Russian Federation: Ivanovo Oblast,regional,
+Russian Federation: Kaliningrad Oblast,regional,
+Russian Federation: Karelia,regional,
+Russian Federation: Moscow,regional,
+Russian Federation: Novgorod Oblast,regional,
+Russian Federation: Oryol Oblast,regional,
+Russian Federation: Ryazan Oblast,regional,
+Russian Federation: Saint Petersburg,regional,
+Russian Federation: Saratov Oblast,regional,
+Russian Federation: Smolensk Oblast,regional,
+Russian Federation: Vladimir Oblast,regional,
+Russian Federation: Vologda Oblast,regional,
+Russian Federation: Yaroslavl Oblast,regional,
+San Marino,indirect,
+Serbia: Autonomous Province of Vojvodina,regional,
+Slovakia,national,
+Slovenia,national,
+Spain,local,
+Spain: Asturias,regional,
+Spain: Balearic Islands,regional,
+Spain: Canary Islands,regional,
+Spain: Cantabria,regional,
+Spain: Castile-La Mancha,regional,
+Spain: Ceuta,regional,
+Spain: La Rioja,regional,
+Spain: Madrid,regional,
+Spain: Melilla,regional,
+Spain: Murcia,regional,
+Spain: Navarre,regional,
+Spain: Valencia,regional,
+Switzerland,national,
+Switzerland: Appenzell Inner-Rhodes,national,regional
+Switzerland: Appenzell Outer-Rhodes,national,regional
+Switzerland: Basle-Country,national,regional
+Switzerland: Lucerne,national,regional
+Switzerland: Ticino,national,regional
+Switzerland: Vaud,national,regional
+Switzerland: Zurich,national,regional
+Ukraine,national,
+United Kingdom: England,none,
+United Kingdom: Northern Ireland,regional,
+United Kingdom: Scotland,none,
+United Kingdom: Wales,none,
+Åland Islands,regional,
