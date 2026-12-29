@@ -10,18 +10,18 @@
 @media (prefers-color-scheme: dark) { :root { --national: #1c7a40; --no-vote: #3a3a37; --sea: #1c1f21; } }
 #chart svg { display: block; width: 100%; height: auto; background: var(--sea); border-radius: 6px; }
 #chart text { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 17px; pointer-events: none; }
-.area { stroke: var(--surface); stroke-width: .7; }
-.area[tabindex] { cursor: pointer; } .area:hover { stroke: var(--ink); stroke-width: 2.5; }
-.area:focus { outline: none; } .area:focus-visible { stroke: var(--ink); stroke-width: 3; }
+.area { stroke: var(--surface); stroke-width: .5px; vector-effect: non-scaling-stroke; fill-rule: evenodd; }
+.area[tabindex] { cursor: pointer; } .area:hover { stroke: var(--ink); stroke-width: 1.7px; }
+.area:focus { outline: none; } .area:focus-visible { stroke: var(--ink); stroke-width: 2px; }
 .sw { width: 14px; height: 14px; border-radius: 3px; }
 .cap { fill: var(--ink); stroke: var(--surface); stroke-width: 2; r: 7px; cursor: pointer; } .narrow .cap { r: 13px; stroke-width: 3; } .narrow circle.area { r: 21px; }
 .cap:hover, .cap:focus-visible { outline: none; stroke-width: 4; }
 .labels { display: none; } .with-labels .labels { display: block; }
-details { margin-top: 12px; } summary { cursor: pointer; font-weight: 700; }
-table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
-th, td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--grid); }
-td:first-child { white-space: nowrap; font-weight: 700; } td .muted { color: var(--ink-2); display: block; }
-.narrow td:first-child { white-space: normal; width: 92px; }
+.zoomed #chart svg { cursor: grab; } .zoomed #chart svg:active { cursor: grabbing; }
+.zoom { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 34px; height: 34px; padding: 0; font: 700 18px/1 Arial, Helvetica, sans-serif; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.zoom button:disabled { opacity: .45; cursor: default; } .zoom button:focus-visible { outline: 2px solid var(--ink); }
+.with-labels .zoom, .zoomed .inset { display: none; }
 </style>
 </head>
 <body>
@@ -29,16 +29,14 @@ td:first-child { white-space: nowrap; font-weight: 700; } td .muted { color: var
 <p class="sub">Colour shows the highest-level vote in each country or region. Hover over or tap an area to see its votes.</p>
 <div class="legend">
   <span><i class="sw" style="background:var(--national)"></i>National, direct</span>
-  <span><i class="sw" style="background:var(--indirect)"></i>Indirect (public does not vote)</span>
+  <span><i class="sw" style="background:var(--indirect)"></i>National, indirect (public does not vote)</span>
   <span><i class="sw" style="background:var(--regional)"></i>Regional vote, direct</span>
-  <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--indirect) 0 3px,var(--regional) 3px 6px)"></i>Stripes: regional vote as well</span>
   <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/></svg>Local elections (only capitals shown)</span>
   <span><i class="sw" style="background:var(--no-vote)"></i>No national or regional vote</span>
 </div>
 
-<div class="chart" id="wrap"><div id="chart"></div><div class="tip" id="tip" role="status"></div></div>
-<details id="list"><summary>All votes by date</summary><table><thead><tr><th>Date</th><th>Vote</th></tr></thead><tbody></tbody></table></details>
-<p class="source">Dates not yet confirmed are shown as “date to be announced”. <span id="gb">Local elections in Great Britain (6 May) are not shown. </span>Source: Europe Elects election calendar<span id="copy"></span>. Boundaries: Natural Earth; Crimea is shown as part of Ukraine.</p>
+<div class="chart" id="wrap"><div id="chart"></div><div class="zoom"><button id="in" aria-label="Zoom in" title="Zoom in">+</button><button id="out" aria-label="Zoom out" title="Zoom out" disabled>−</button><button id="reset" aria-label="Show the whole map" title="Show the whole map" disabled>⟲</button></div><div class="tip" id="tip" role="status"></div></div>
+<p class="source">Local elections are only mentioned if the entire capital elects new city councillors. Source: Europe Elects election calendar<span id="copy"></span>. Boundaries: Natural Earth.</p>
 <script src="../lib/d3.min.js"></script>
 <script src="common.js"></script>
 <script src="sheet.js"></script>
@@ -47,9 +45,8 @@ const wrap = document.getElementById('wrap'), tip = document.getElementById('tip
 Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('data/capitals.csv'), loadVotes()]).then(([S, labels, capitals, { votes, live }]) => {
   if (!live) document.getElementById('copy').textContent = ', copy of ' + BACKUP_DATE;
   const by = d3.group(votes, v => v.country), of = c => by.get(c) || [];
-  if (of('United Kingdom').some(v => v.kind === 'local')) document.getElementById('gb').remove();
 
-  // Which regions vote: Map of "Country: Region" -> { shape, votes }. Names without a shape stay in the list only.
+  // Which regions vote: Map of "Country: Region" -> { shape, votes }. Names without a shape are left out.
   const find = regionFinder([...S.regions, { country: 'Spain', region: 'Canary Islands', d: '' }]), voting = new Map();
   votes.filter(v => v.kind === 'regional').forEach(v => v.where.forEach(w => {
     const shape = find(v.country, w); if (!shape) return console.info(`No shape on the map for: ${v.country}: ${w}`);
@@ -60,8 +57,9 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   // Colours. By-elections and votes for single seats don't colour an area.
   const col = v => `var(--${v || 'no-vote'})`;
   const level = c => {
-    const main = of(c).filter(v => !v.by && (!v.where.length || /referendum/.test(v.type))), has = (k, d) => main.some(v => v.kind === k && v.direct === d);
-    return has('national', true) ? 'national' : has('national', false) ? 'indirect' : has('territory', true) || has('regional', true) ? 'regional' : '';
+    const main = of(c).filter(v => !v.by && !v.where.length), has = (k, d) => main.some(v => v.kind === k && v.direct === d);
+    // Territories with their own ISO 3166 code (Åland, Gibraltar, Svalbard, Faroe Islands ...) are treated like countries.
+    return has('national', true) || has('territory', true) ? 'national' : has('national', false) ? 'indirect' : has('regional', true) ? 'regional' : '';
   };
   const s = d3.select('#chart').append('svg').attr('viewBox', `0 0 ${S.w} ${S.h}`).attr('role', 'group').attr('aria-label', 'Map of votes in Europe in 2027');
   const defs = s.append('defs');
@@ -73,7 +71,7 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
     const base = level(id.split(': ')[0]), own = (voting.get(id) || { votes: [] }).votes.filter(v => !v.by);
     if (!own.length || base === 'regional') return col(base);
     if (own.some(v => v.direct)) return base ? `url(#p-${base})` : col('regional');
-    return col(base || 'indirect');
+    return col(base); // indirect regional votes appear in the tooltip only
   };
 
   // Tooltip: a region shows its own votes and the national ones; the rest of the country only national votes.
@@ -84,7 +82,7 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
     const list = own ? [...own.votes.map(v => line(v)), ...national.filter(v => !v.where.some(w => /single seat only/.test(w) && !w.startsWith(reg))).map(v => line(v, true))] : national.map(v => line(v, true));
     return { title: own ? `${reg} (${c})` : c, none: all.length ? 'No national vote listed. Regional votes: see the coloured areas.' : 'No national or regional vote listed', list };
   };
-  const rowsOf = ({ title, list, none }) => [[title, 1], ...(list.length ? list.slice(0, 8) : [none]).map(t => [t]), ...(list.length > 8 ? [[`+ ${list.length - 8} more in the list below`]] : [])];
+  const rowsOf = ({ title, list, none }) => [[title, 1], ...(list.length ? list : [none]).map(t => [t])];
   const wire = (el, data, tab) => {
     const show = (x, y) => showTip(wrap, tip, x, y, rowsOf(data));
     el.on('pointermove pointerdown', ev => show(ev.clientX, ev.clientY)).on('pointerleave blur', () => tip.style.opacity = 0);
@@ -95,20 +93,20 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   // Dot on the capital: only the country's local elections.
   const locals = c => of(c).filter(v => v.kind === 'local');
   const capInfo = k => ({ title: k.capital === k.country ? k.country : `${k.capital} (${k.country})`, list: locals(k.country).map(v => line(v, v.where.join() !== k.capital)) });
-  const g = s.append('g'), draw = (id, d, tab) => wire(g.append('path').attr('class', 'area').attr('d', d).attr('fill', fill(id)), info(id), tab);
+  const z = s.append('g'), g = z.append('g'), draw = (id, d, tab) => wire(g.append('path').attr('class', 'area').attr('d', d).attr('fill', fill(id)), info(id), tab);
   S.countries.forEach(a => {
     draw(a.country, a.d, 0);
     voting.forEach(({ shape }, id) => { if (shape.country === a.country && shape.d) draw(id, shape.d, -1); });
   });
-  const box = s.append('g'); box.append('rect').attr('x', 8).attr('y', S.h - 78).attr('width', 134).attr('height', 70).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
+  const box = s.append('g').attr('class', 'inset'); box.append('rect').attr('x', 8).attr('y', S.h - 78).attr('width', 134).attr('height', 70).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
   wire(box.append('path').attr('class', 'area').attr('d', S.canaries).attr('fill', fill('Spain: Canary Islands')), info('Spain: Canary Islands'), -1);
   // Labels are hidden by default; add ?labels=1 to the address to show them, e.g. for a still image.
   document.body.classList.toggle('with-labels', new URLSearchParams(location.search).get('labels') === '1');
-  const lab = s.append('g').attr('class', 'labels').attr('aria-hidden', 'true');
-  const north = s.append('g'); north.append('rect').attr('x', 290).attr('y', 34).attr('width', 134).attr('height', 120).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
+  const lab = z.append('g').attr('class', 'labels').attr('aria-hidden', 'true');
+  const north = s.append('g').attr('class', 'inset'); north.append('rect').attr('x', 290).attr('y', 34).attr('width', 134).attr('height', 120).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
   wire(north.append('path').attr('class', 'area').attr('d', S.svalbard).attr('fill', fill('Svalbard')), info('Svalbard'), 0);
-  s.append('text').attr('x', 292).attr('y', 28).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Svalbard');
-  s.append('text').attr('x', 10).attr('y', S.h - 84).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Canary Islands');
+  north.append('text').attr('x', 292).attr('y', 28).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Svalbard');
+  box.append('text').attr('x', 10).attr('y', S.h - 84).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Canary Islands');
   // Label dates come from the calendar too: all votes in the country whose type starts with one of the listed types.
   labels.forEach(l => {
     const m = of(l.country).filter(v => l.type.split('|').some(t => v.type.startsWith(t))), c = m.filter(v => v.date !== TBA), days = [...new Set((c.length ? c : m).map(v => v.date))].slice(0, 2);
@@ -116,8 +114,8 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   });
   labels = labels.filter(l => l.date);
   labels.filter(l => l.point_x).forEach(l => lab.append('line').attr('x1', l.x).attr('y1', l.y).attr('x2', l.point_x).attr('y2', l.point_y).attr('stroke', 'var(--ink)').attr('pointer-events', 'none'));
-  Object.entries(S.dots).filter(([n]) => level(n)).forEach(([n, p]) => wire(s.insert('circle', '.labels').attr('class', 'area').attr('cx', p[0]).attr('cy', p[1]).attr('r', locals(n).length ? 13 : 8).attr('fill', fill(n)).style('stroke-width', 2), info(n), 0));
-  capitals.filter(k => locals(k.country).length).forEach(k => wire(s.insert('circle', '.labels').attr('class', 'cap').attr('cx', k.x).attr('cy', k.y), capInfo(k), 0));
+  Object.entries(S.dots).filter(([n]) => level(n)).forEach(([n, p]) => wire(z.insert('circle', '.labels').datum(p).attr('class', 'area pin').attr('r', locals(n).length ? 13 : 8).attr('fill', fill(n)).style('stroke-width', 2), info(n), 0));
+  capitals.filter(k => locals(k.country).length).forEach(k => wire(z.insert('circle', '.labels').datum([+k.x, +k.y]).attr('class', 'cap pin'), capInfo(k), 0));
   labels.forEach(l => {
     const lines = [l.name, ...l.date.replace('date to be announced', 'date to be\nannounced').split('\n')], n = lines.length, k = lab.append('g').attr('transform', `translate(${l.x},${l.y})`).attr('pointer-events', 'none');
     const t = k.append('text').attr('text-anchor', 'middle');
@@ -129,8 +127,23 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
       k.select('rect').attr('x', -w / 2).attr('width', w).attr('y', -n * 9 - 3).attr('height', n * 18 + 6);
     } else t.attr('fill', { Norway: '#0b0b0b', Spain: '#0b0b0b', Germany: '#0b0b0b' }[l.name] || '#fff');
   });
-  const tr = d3.select('#list tbody').selectAll('tr').data(votes).join('tr');
-  tr.append('td').text(d => d.date); const td = tr.append('td'); td.append('span').text(d => `${d.country}: ${d.type}`); td.filter(d => d.where.length).append('span').attr('class', 'muted').text(d => d.where.join(', '));
+  // Zoom: buttons, double-click, pinch, or Ctrl/Cmd + wheel. A plain wheel or one-finger swipe keeps scrolling the article.
+  const svg = s.node(), btn = id => d3.select('#' + id), at = () => d3.zoomTransform(svg).k;
+  const zoomed = ({ transform: t }) => {
+    z.attr('transform', t); tip.style.opacity = 0;
+    z.selectAll('.pin').attr('transform', d => `translate(${d}) scale(${1 / t.k})`);        // dots keep their size, so they uncover small regions
+    defs.selectAll('pattern').attr('patternTransform', `rotate(45) scale(${1 / t.k})`);
+    s.style('touch-action', t.k > 1 ? 'none' : 'pan-y'); wrap.classList.toggle('zoomed', t.k > 1);
+    btn('in').property('disabled', t.k >= 12); btn('out').property('disabled', t.k <= 1); btn('reset').property('disabled', t.k <= 1);
+  };
+  const zoom = d3.zoom().scaleExtent([1, 12]).extent([[0, 0], [S.w, S.h]]).translateExtent([[0, 0], [S.w, S.h]])
+    .filter(e => e.type === 'wheel' ? e.ctrlKey || e.metaKey : e.type.startsWith('touch') ? e.touches.length > 1 || at() > 1 : !e.button && (e.type === 'dblclick' || at() > 1))
+    .on('zoom', zoomed);
+  s.call(zoom); zoomed({ transform: d3.zoomIdentity });
+  const ease = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250;
+  btn('in').on('click', () => s.transition().duration(ease).call(zoom.scaleBy, 2));
+  btn('out').on('click', () => s.transition().duration(ease).call(zoom.scaleBy, .5));
+  btn('reset').on('click', () => s.transition().duration(ease).call(zoom.transform, d3.zoomIdentity));
   const size = () => document.body.classList.toggle('narrow', wrap.clientWidth < 680);
   size(); new ResizeObserver(size).observe(wrap);
 });

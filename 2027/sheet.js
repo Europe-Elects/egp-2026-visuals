@@ -9,7 +9,6 @@ const TYPES = {
   'national parliament (lower house)': 'National parliament (lower house)',
   'national parliament (upper house)': 'National parliament (upper house)',
   'national parliament (unicameral)': 'National parliament',
-  'national referendum': 'National referendum',
   'head of state/presidential': 'President',
   'regional parliament (unicameral)': 'Regional parliament',
   'regional government': 'Regional government',
@@ -47,7 +46,7 @@ function readCalendar(text) {
   if (Object.values(C).some(i => i < 0)) throw new Error('The sheet is missing a column: ' + Object.keys(C).filter(k => C[k] < 0));
   const rows = body.map(b => Object.fromEntries(Object.entries(C).map(([k, i]) => [k, tidy(b[i])])))
     .map(r => ({ ...r, type: r.type, seq: r.seq.toLowerCase(), mode: r.mode.toLowerCase(), day: parseDay(r.date), ok: r.status.toLowerCase() === 'confirmed' }))
-    .filter(r => r.country && r.type && r.day && r.day.y === YEAR);
+    .filter(r => r.country && r.type && r.day && r.day.y === YEAR && !/referendum/i.test(r.type)) // referendums are not shown;
   const votes = new Map();
   for (const r of rows) {
     const second = /second round|third round|fourth round/.test(r.seq);

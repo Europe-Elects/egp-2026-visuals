@@ -64,7 +64,7 @@ The `2027/` folder holds two charts for the article “From Paris to Podgorica: 
 
 | Path | What it is |
 |---|---|
-| `2027/map.html` | Map of national and regional votes in 2027, with dots for local elections and a list by date. Reads the election calendar live |
+| `2027/map.html` | Map of national and regional votes in 2027, with dots for local elections. Reads the election calendar live |
 | `2027/sheet.js` | Address of the published sheet and the rules that turn its rows into votes |
 | `2027/polls.html` | Latest polls vs last election |
 | `2027/common.js` | Shared tooltip and height reporting |
@@ -81,10 +81,13 @@ Every visit loads the published CSV of the calendar's first tab (**File → Shar
 
 - Only rows dated 2027 are used. Any `Date Status` other than `Confirmed` shows “date to be announced”.
 - Keep the column names `Country`, `Specification`, `Type`, `Mode`, `Sequence`, `(Expected) Date` and `Date Status`. Their order can change.
-- `Type` decides the colour: `national …`, `head of state …` and referendums are national; anything with `region` is regional; `local …` puts a dot on the capital. `Mode` set to `indirect` gives the indirect colour.
-- By-elections and single seats appear in the tooltips and the list but don't colour an area.
+- `Type` decides the colour: `national …`, `head of state …` are national, and so is `dependent territory …`, because those territories have their own ISO 3166 code; anything with `region` is regional; `local …` puts a dot on the capital. National votes with `Mode` set to `indirect` get the indirect colour; indirect regional votes appear in the tooltip only.
+- Referendums are left out.
+- By-elections and single seats appear in the tooltips but don't colour an area.
 - Second rounds appear once their date is confirmed.
-- A region the map has no outline for stays in the list only; the browser console names it.
+- A region the map has no outline for is left out; the browser console names it.
+
+Readers can zoom with the buttons, a double-click, a pinch, or Ctrl/Cmd + mouse wheel, and drag once zoomed in. Plain scrolling is left to the page around the map.
 
 ### Embedding with automatic height
 
