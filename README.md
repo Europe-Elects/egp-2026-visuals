@@ -66,13 +66,13 @@ The `2027/` folder holds two charts for the article “From Paris to Podgorica: 
 |---|---|
 | `2027/map.html` | Map of national and regional votes in 2027, with dots for local elections. Reads the election calendar live |
 | `2027/sheet.js` | Address of the published sheet and the rules that turn its rows into votes |
-| `2027/polls.html` | Latest polls vs last election |
+| `2027/polls.html` | Recent polls vs last election, with pollster, commissioner, fieldwork and sample size |
 | `2027/common.js` | Shared tooltip and height reporting |
 | `2027/data/calendar-backup.csv` | Copy of the 2027 rows, used only when the sheet can't be read |
 | `2027/data/shapes.json` | Outlines of countries and of regions that may vote (Natural Earth 1:10m, simplified) |
 | `2027/data/capitals.csv` | Positions of the capital dots |
 | `2027/data/labels.csv` | Optional map labels, shown only at `map.html?labels=1`: text, position and the vote type whose date is shown |
-| `2027/data/polls.csv` | Poll and last result per area; set `previous_alliance` or `poll_alliance` to `yes` for a diamond |
+| `2027/data/polls.csv` | Poll (with pollster, commissioner, sample size and fieldwork) and last result per area; leave commissioner and sample empty if unknown; set `previous_alliance` or `poll_alliance` to `yes` for a diamond |
 | `embed.js` | Optional script that fits the iframe height to the chart |
 
 ### How the map reads the calendar

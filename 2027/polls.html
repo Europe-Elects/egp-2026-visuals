@@ -15,34 +15,39 @@ svg text { font-family: Arial, Helvetica, sans-serif; }
 <p class="sub">Vote share in selected countries and regions holding parliamentary elections in 2027</p>
 <div class="legend">
   <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/></svg>Last election</span>
-  <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--gain)"/></svg>Latest poll or average (Aug–Dec 2026)</span>
+  <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--gain)"/></svg>Recent poll (Jul–Dec 2026)</span>
   <span><svg width="32" height="14" aria-hidden="true"><path d="M8 1.5L13.5 7L8 12.5L2.5 7Z" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/><path d="M24 .5L30.5 7L24 13.5L17.5 7Z" fill="var(--gain)"/></svg>Diamond: figure for an alliance</span>
 </div>
 <div class="chart" id="wrap"><div id="chart"></div><div class="tip" id="tip" role="status"></div></div>
-<p class="source">*Not an EGP member. Montenegro: URA ran on a joint list with the Democrats in 2023 but is polled alone, so the figures are not directly comparable. Italy: Greens and Left Alliance. Tyrol poll commissioned by the FPÖ, Upper Austria poll by the ÖVP. Poll figures are rounded and carry a margin of error. Sources: dawum.de, PolitMonitor, IFDD, M&amp;R, YouGov, 24kroz7, Termometro Politico, Europe Elects, reitingud.ee, University of Liverpool; official results.</p>
+<p class="source">Italy: Greens and Left Alliance. Dates show the fieldwork period; n = sample size. Poll figures are rounded and carry a margin of error. Sources: pollsters as listed, wahlrecht.de; official results.</p>
 <script src="../lib/d3.min.js"></script>
 <script src="common.js"></script>
 <script>
 const wrap = document.getElementById('wrap'), tip = document.getElementById('tip'), host = d3.select('#chart');
 const diamond = r => `M0 ${-r}L${r} 0L0 ${r}L${-r} 0Z`, circle = r => `M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 const fmt = v => (v % 1 && String(v).split('.')[1].length > 1) ? v + '%' : v.toFixed(1) + '%';
+const own = c => /^(no commissioner|self-published)$/.test(c), size = d => d.sample ? 'n = ' + (+d.sample).toLocaleString('en-US') : 'n/a';
+const when = d => d.fieldwork + ' · ' + size(d);
+const credit = d => d.pollster + (!d.commissioner ? ' (commissioner n/a)' : own(d.commissioner) ? ` (${d.commissioner})` : ' for ' + d.commissioner);
 let rows = [], last = 0;
 function draw() {
   const W = Math.round(wrap.clientWidth); if (!W || !rows.length) return; last = W;
-  const small = W < 560, L = small ? 44 : 256, R = small ? 48 : 60, RH = small ? 50 : 38, dy = small ? 33 : RH / 2, H = rows.length * RH + 28;
+  const small = W < 660, L = small ? 44 : 330, R = small ? 48 : 60, RH = small ? 70 : 48, dy = small ? 58 : RH / 2, H = rows.length * RH + 28;
   const x = d3.scaleLinear().domain([0, 20]).range([L, W - R]);
   host.html('');
-  const s = host.append('svg').attr('width', W).attr('height', H).style('display', 'block').attr('role', 'group').attr('aria-label', 'Green vote share at the last election and in the latest poll, by area');
+  const s = host.append('svg').attr('width', W).attr('height', H).style('display', 'block').attr('role', 'group').attr('aria-label', 'Green vote share at the last election and in a recent poll, by area');
   const grid = s.append('g');
   const g = s.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('tabindex', 0).attr('role', 'img')
-    .attr('aria-label', d => `${d.area}: last election ${fmt(d.previous)}${d.pa ? ' (alliance)' : ''}, latest poll ${d.poll}%${d.qa ? ' (alliance)' : ''}`)
+    .attr('aria-label', d => `${d.area}: last election ${fmt(d.previous)}${d.pa ? ' (alliance)' : ''}, recent poll ${d.poll}%${d.qa ? ' (alliance)' : ''}; ${credit(d)}, ${when(d)}`)
     .attr('transform', (d, i) => `translate(0,${i * RH})`);
   g.append('rect').attr('class', 'hit').attr('width', W).attr('height', RH).attr('rx', 6).attr('fill', 'transparent');
   [0, 5, 10, 15, 20].forEach(v => {
     s.insert('line', 'g.row').attr('x1', x(v)).attr('x2', x(v)).attr('y1', 0).attr('y2', H - 24).attr('stroke', 'var(--grid)');
     grid.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--ink-3)').text(v + '%');
   });
-  g.append('text').attr('x', small ? 2 : L - 38).attr('y', small ? 15 : dy + 4).attr('text-anchor', small ? 'start' : 'end').attr('font-size', 13).attr('fill', 'var(--ink)').text(d => d.area);
+  g.append('text').attr('x', small ? 2 : L - 38).attr('y', small ? 15 : dy - 8).attr('text-anchor', small ? 'start' : 'end').attr('font-size', 13).attr('fill', 'var(--ink)').text(d => d.area);
+  g.append('text').attr('x', small ? 2 : L - 38).attr('y', small ? 29 : dy + 6).attr('text-anchor', small ? 'start' : 'end').attr('font-size', 11).attr('fill', 'var(--ink-2)').text(credit);
+  g.append('text').attr('x', small ? 2 : L - 38).attr('y', small ? 42 : dy + 19).attr('text-anchor', small ? 'start' : 'end').attr('font-size', 11).attr('fill', 'var(--ink-2)').text(when);
   g.append('line').attr('x1', d => x(d.previous)).attr('x2', d => x(d.poll)).attr('y1', dy).attr('y2', dy).attr('stroke', 'var(--border)').attr('stroke-width', 3);
   g.append('path').attr('d', d => d.pa ? diamond(7) : circle(5)).attr('transform', d => `translate(${x(d.previous)},${dy})`).attr('fill', 'var(--surface)').attr('stroke', 'var(--border-strong)').attr('stroke-width', 2);
   g.append('path').attr('d', d => d.qa ? diamond(8) : circle(6.5)).attr('transform', d => `translate(${x(d.poll)},${dy})`).attr('fill', 'var(--gain)').attr('stroke', 'var(--surface)').attr('stroke-width', 1.5);
@@ -50,7 +55,7 @@ function draw() {
     .attr('stroke', 'var(--surface)').attr('stroke-width', 4).attr('paint-order', 'stroke')
     .each(function (d) { const right = (key === 'poll') === (d.poll >= d.previous); d3.select(this).attr('text-anchor', right ? 'start' : 'end').attr('x', x(d[key]) + (right ? 12 : -12)); }).text(t);
   val('previous', d => fmt(d.previous), 400, 'var(--ink-2)'); val('poll', d => d.poll + '%', 700, 'var(--ink)');
-  const show = (d, cx, cy) => showTip(wrap, tip, cx, cy, [[d.area.replace('*', ''), 1], [d.party], [`${d.previous_year} election: ${fmt(d.previous)}${d.pa ? ' (alliance)' : ''}`], [`Latest: ${d.poll}%${d.qa ? ' (alliance)' : ''}`], [d.poll_source], ...(d.note ? [[d.note]] : [])]);
+  const show = (d, cx, cy) => showTip(wrap, tip, cx, cy, [[d.area.replace('*', ''), 1], [d.party], [`${d.previous_year} election: ${fmt(d.previous)}${d.pa ? ' (alliance)' : ''}`], [`Recent poll: ${d.poll}%${d.qa ? ' (alliance)' : ''}`], [`Pollster: ${d.pollster}`], [`Commissioner: ${d.commissioner === 'no commissioner' ? 'none' : d.commissioner || 'n/a'}`], [`Sample size: ${d.sample ? (+d.sample).toLocaleString('en-US') : 'n/a'}`], [(/^publ/.test(d.fieldwork) ? 'P' + d.fieldwork.slice(1) : 'Fieldwork: ' + d.fieldwork)], ...(d.note ? [[d.note]] : [])]);
   g.on('pointermove pointerdown', (ev, d) => show(d, ev.clientX, ev.clientY)).on('pointerleave blur', () => tip.style.opacity = 0)
     .on('focus', function (ev, d) { const b = this.getBoundingClientRect(); show(d, b.left + x(d.poll), b.top + dy); });
 }
