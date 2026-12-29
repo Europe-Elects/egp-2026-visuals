@@ -35,6 +35,7 @@ function typeOf(r) {
   let t = TYPES[base] || base[0].toUpperCase() + base.slice(1);
   if (by) t = 'By-election, ' + t[0].toLowerCase() + t.slice(1);
   if (r.country === 'San Marino' && t === 'President') t = 'Heads of state';
+  if (r.country === 'Svalbard' && t === 'Parliament') t = 'Longyearbyen community council';
   if (r.mode === 'indirect') t = t.endsWith(')') ? t.slice(0, -1) + ', indirect)' : t + ' (indirect)';
   return t;
 }

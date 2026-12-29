@@ -37,7 +37,7 @@
 </div>
 
 <div class="chart" id="wrap"><div id="chart"></div><div class="zoom"><button id="in" aria-label="Zoom in" title="Zoom in">+</button><button id="out" aria-label="Zoom out" title="Zoom out" disabled>−</button><button id="reset" aria-label="Show the whole map" title="Show the whole map" disabled>⟲</button></div><div class="tip" id="tip" role="status"></div></div>
-<p class="source">Local elections are only mentioned if the entire capital elects new city councillors. Source: Europe Elects election calendar<span id="copy"></span>. Boundaries: Natural Earth.</p>
+<p class="source">Local elections are only mentioned if the entire capital elects new city councillors. <span id="sv">*Only Longyearbyen, Svalbard’s main town, elects a council; the rest of the archipelago does not vote. </span>Source: Europe Elects election calendar<span id="copy"></span>. Boundaries: Natural Earth.</p>
 <script src="../lib/d3.min.js"></script>
 <script src="common.js"></script>
 <script src="sheet.js"></script>
@@ -108,8 +108,11 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   document.body.classList.toggle('with-labels', new URLSearchParams(location.search).get('labels') === '1');
   const lab = z.append('g').attr('class', 'labels').attr('aria-hidden', 'true');
   const north = s.append('g').attr('class', 'inset'); north.append('rect').attr('x', 290).attr('y', 34).attr('width', 134).attr('height', 120).attr('fill', 'var(--sea)').attr('stroke', 'var(--border)');
-  wire(north.append('path').attr('class', 'area').attr('d', S.svalbard).attr('fill', fill('Svalbard')), info('Svalbard'), 0);
-  north.append('text').attr('x', 292).attr('y', 28).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Svalbard');
+  wire(north.append('path').attr('class', 'area').attr('d', S.svalbard).attr('fill', col()), info('Svalbard'), 0);
+  // Only Longyearbyen votes, not the whole archipelago: the town gets the colour, the rest stays grey, and a footnote explains it.
+  if (level('Svalbard')) wire(north.append('circle').attr('class', 'area').attr('cx', 332.7).attr('cy', 105.6).attr('r', 8).attr('fill', fill('Svalbard')).style('stroke-width', 2), { ...info('Svalbard'), title: 'Longyearbyen (Svalbard)' }, 0);
+  else document.getElementById('sv').remove();
+  north.append('text').attr('x', 292).attr('y', 28).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text(level('Svalbard') ? 'Svalbard*' : 'Svalbard');
   box.append('text').attr('x', 10).attr('y', S.h - 84).style('font-size', '15px').style('font-weight', 400).attr('fill', 'var(--ink)').text('Canary Islands');
   // Label dates come from the calendar too: all votes in the country whose type starts with one of the listed types.
   labels.forEach(l => {
