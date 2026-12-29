@@ -64,18 +64,27 @@ The `2027/` folder holds two charts for the article “From Paris to Podgorica: 
 
 | Path | What it is |
 |---|---|
-| `2027/map.html` | Map of national and regional votes in 2027, with dots for local elections, with a list by date |
+| `2027/map.html` | Map of national and regional votes in 2027, with dots for local elections and a list by date. Reads the election calendar live |
+| `2027/sheet.js` | Address of the published sheet and the rules that turn its rows into votes |
 | `2027/polls.html` | Latest polls vs last election |
 | `2027/common.js` | Shared tooltip and height reporting |
-| `2027/data/areas.csv` | Map colour per area: `vote` is `national`, `indirect`, `regional` or `none`; `also` set to `regional` adds stripes. Areas are written as `Country` or `Country: Region`, and region names must match `where` in `votes.csv` |
-| `2027/data/labels.csv` | Optional map labels, shown only at `map.html?labels=1`: text, position (`x`, `y`) and end of the pointer line |
-| `2027/data/votes.csv` | Votes shown in the tooltips and the list, in display order |
-| `2027/data/capitals.csv` | Position of the dot for countries with local elections; dates come from the `Local elections` rows in `votes.csv` |
+| `2027/data/calendar-backup.csv` | Copy of the 2027 rows, used only when the sheet can't be read |
+| `2027/data/shapes.json` | Outlines of countries and of regions that may vote (Natural Earth 1:10m, simplified) |
+| `2027/data/capitals.csv` | Positions of the capital dots |
+| `2027/data/labels.csv` | Optional map labels, shown only at `map.html?labels=1`: text, position and the vote type whose date is shown |
 | `2027/data/polls.csv` | Poll and last result per area; set `previous_alliance` or `poll_alliance` to `yes` for a diamond |
-| `2027/data/shapes.json` | Area outlines (Natural Earth 1:10m, simplified) |
 | `embed.js` | Optional script that fits the iframe height to the chart |
 
-When a date is confirmed, change it in `votes.csv` (and in `labels.csv` if you use the labelled version).
+### How the map reads the calendar
+
+Every visit loads the published CSV of the calendar's first tab (**File → Share → Publish to web** in Google Sheets). Nothing needs to be uploaded here when a date changes; Google usually takes a few minutes to republish an edit. If publishing is switched off or the sheet can't be reached, the map uses `calendar-backup.csv` and says so in the source line.
+
+- Only rows dated 2027 are used. Any `Date Status` other than `Confirmed` shows “date to be announced”.
+- Keep the column names `Country`, `Specification`, `Type`, `Mode`, `Sequence`, `(Expected) Date` and `Date Status`. Their order can change.
+- `Type` decides the colour: `national …`, `head of state …` and referendums are national; anything with `region` is regional; `local …` puts a dot on the capital. `Mode` set to `indirect` gives the indirect colour.
+- By-elections and single seats appear in the tooltips and the list but don't colour an area.
+- Second rounds appear once their date is confirmed.
+- A region the map has no outline for stays in the list only; the browser console names it.
 
 ### Embedding with automatic height
 

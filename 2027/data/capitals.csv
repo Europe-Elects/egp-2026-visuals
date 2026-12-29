@@ -1,12 +1,51 @@
-country,capital,x,y,area
-Albania,Tirana,767.2,906.6,Albania
-Andorra,Andorra la Vella,350.5,873.5,Andorra
-Bulgaria,Sofia,840.1,853.1,Bulgaria
-Italy,Rome,598.4,903.0,Italy
-Liechtenstein,Vaduz,531.9,744.0,Liechtenstein
-Lithuania,Vilnius,809.6,485.2,Lithuania
-Moldova,Chișinău,930.5,698.4,Moldova: Chișinău
-Monaco,Monaco,484.0,847.3,Monaco
-Norway,Oslo,552.8,354.3,Norway: Oslo
-Spain,Madrid,222.4,920.0,Spain: Madrid
-Åland Islands,Mariehamn,693.1,333.2,Åland Islands
+country,capital,x,y
+Armenia,Yerevan,1320.9,773.7
+Azerbaijan,Baku,1426.4,707.1
+Georgia,Tbilisi,1307.4,727.4
+Albania,Tirana,767.2,906.6
+Andorra,Andorra la Vella,350.5,873.5
+Austria,Vienna,671.1,706.1
+Belarus,Minsk,854.6,499.6
+Belgium,Brussels,432.1,626.9
+Bosnia and Herzegovina,Sarajevo,726.9,833.9
+Bulgaria,Sofia,840.1,853.1
+Croatia,Zagreb,668.9,779.8
+Cyprus,Nicosia,1122.2,1018.7
+Czechia,Prague,628.0,651.7
+Denmark,Copenhagen,585.6,482.7
+Estonia,Tallinn,769.6,344.9
+Finland,Helsinki,767.6,322.4
+France,Paris,387.4,683.9
+Germany,Berlin,604.6,578.6
+Greece,Athens,872.9,993.0
+Hungary,Budapest,727.9,722.0
+Iceland,Reykjavík,129.5,128.6
+Ireland,Dublin,246.8,521.5
+Italy,Rome,598.4,903.0
+Kosovo,Pristina,792.5,862.2
+Latvia,Riga,775.5,421.6
+Liechtenstein,Vaduz,531.9,744.0
+Lithuania,Vilnius,809.6,485.2
+Luxembourg,Luxembourg,464.5,667.0
+Malta,Valletta,654.0,1082.4
+Moldova,Chișinău,930.5,698.4
+Monaco,Monaco,484.0,847.3
+Montenegro,Podgorica,750.5,874.6
+Netherlands,Amsterdam,445.9,581.3
+North Macedonia,Skopje,801.1,881.2
+Norway,Oslo,552.8,354.3
+Poland,Warsaw,746.9,573.4
+Portugal,Lisbon,86.6,942.9
+Romania,Bucharest,890.9,789.1
+Russian Federation,Moscow,1004.2,390.8
+San Marino,San Marino,595.6,841.0
+Serbia,Belgrade,768.1,799.8
+Slovakia,Bratislava,686.3,706.6
+Slovenia,Ljubljana,637.1,774.7
+Spain,Madrid,222.4,920.0
+Sweden,Stockholm,667.3,364.9
+Switzerland,Bern,487.9,749.3
+Türkiye,Ankara,1071.3,883.1
+Ukraine,Kyiv,935.4,587.6
+United Kingdom,London,348.8,597.6
+Åland Islands,Mariehamn,693.1,333.2
