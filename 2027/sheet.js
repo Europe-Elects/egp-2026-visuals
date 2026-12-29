@@ -18,6 +18,8 @@ const TYPES = {
   'local (nationwide)': 'Local elections',
   'local (not nationwide but including the capital)': 'Local elections'
 };
+// Votes that can't be held yet. The country gets its own pattern and this note until a national vote is marked Confirmed in the sheet.
+const CONDITIONAL = { Ukraine: 'Overdue. Elections cannot be held under martial law, in force because of Russia’s invasion.' };
 const tidy = s => (s || '').replace(/\s+/g, ' ').trim();
 
 function parseDay(s) {

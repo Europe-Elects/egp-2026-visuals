@@ -30,6 +30,7 @@
 <div class="legend">
   <span><i class="sw" style="background:var(--national)"></i>National, direct</span>
   <span><i class="sw" style="background:var(--indirect)"></i>National, indirect (public does not vote)</span>
+  <span id="cond"><i class="sw" style="background:repeating-linear-gradient(135deg,var(--national) 0 3px,var(--no-vote) 3px 6px)"></i>National, direct, once martial law ends (Ukraine)</span>
   <span><i class="sw" style="background:var(--regional)"></i>Regional vote, direct</span>
   <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/></svg>Local elections (only capitals shown)</span>
   <span><i class="sw" style="background:var(--no-vote)"></i>No national or regional vote</span>
@@ -61,14 +62,17 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
     // Territories with their own ISO 3166 code (Åland, Gibraltar, Svalbard, Faroe Islands ...) are treated like countries.
     return has('national', true) || has('territory', true) ? 'national' : has('national', false) ? 'indirect' : has('regional', true) ? 'regional' : '';
   };
+  const waiting = c => { const n = of(c).filter(v => v.kind === 'national' && v.direct && !v.by); return c in CONDITIONAL && n.length > 0 && n.every(v => v.date === TBA); };
+  if (!Object.keys(CONDITIONAL).some(waiting)) document.getElementById('cond').remove();
   const s = d3.select('#chart').append('svg').attr('viewBox', `0 0 ${S.w} ${S.h}`).attr('role', 'group').attr('aria-label', 'Map of votes in Europe in 2027');
   const defs = s.append('defs');
-  ['national', 'indirect'].forEach(v => {
+  [['national', 'regional'], ['indirect', 'regional'], ['waiting', 'no-vote', 'national']].forEach(([v, over, under = v]) => {
     const p = defs.append('pattern').attr('id', 'p-' + v).attr('width', 11).attr('height', 11).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
-    p.append('rect').attr('width', 11).attr('height', 11).attr('fill', col(v)); p.append('rect').attr('width', 5).attr('height', 11).attr('fill', col('regional'));
+    p.append('rect').attr('width', 11).attr('height', 11).attr('fill', col(under)); p.append('rect').attr('width', 5).attr('height', 11).attr('fill', col(over));
   });
   const fill = id => {
     const base = level(id.split(': ')[0]), own = (voting.get(id) || { votes: [] }).votes.filter(v => !v.by);
+    if (!own.length && waiting(id)) return 'url(#p-waiting)';
     if (!own.length || base === 'regional') return col(base);
     if (own.some(v => v.direct)) return base ? `url(#p-${base})` : col('regional');
     return col(base); // indirect regional votes appear in the tooltip only
@@ -79,7 +83,7 @@ Promise.all([d3.json('data/shapes.json'), d3.csv('data/labels.csv'), d3.csv('dat
   const info = id => {
     const [c, reg] = id.split(': '), own = voting.get(id), all = of(c).filter(v => v.kind !== 'local');
     const national = all.filter(v => v.kind !== 'regional' || !v.where.length);
-    const list = own ? [...own.votes.map(v => line(v)), ...national.filter(v => !v.where.some(w => /single seat only/.test(w) && !w.startsWith(reg))).map(v => line(v, true))] : national.map(v => line(v, true));
+    const list = own ? [...own.votes.map(v => line(v)), ...national.filter(v => !v.where.some(w => /single seat only/.test(w) && !w.startsWith(reg))).map(v => line(v, true))] : [...national.map(v => line(v, true)), ...(waiting(c) ? [CONDITIONAL[c]] : [])];
     return { title: own ? `${reg} (${c})` : c, none: all.length ? 'No national vote listed. Regional votes: see the coloured areas.' : 'No national or regional vote listed', list };
   };
   const rowsOf = ({ title, list, none }) => [[title, 1], ...(list.length ? list : [none]).map(t => [t])];

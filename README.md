@@ -82,6 +82,7 @@ Every visit loads the published CSV of the calendar's first tab (**File → Shar
 - Only rows dated 2027 are used. Any `Date Status` other than `Confirmed` shows “date to be announced”.
 - Keep the column names `Country`, `Specification`, `Type`, `Mode`, `Sequence`, `(Expected) Date` and `Date Status`. Their order can change.
 - `Type` decides the colour: `national …`, `head of state …` are national, and so is `dependent territory …`, because those territories have their own ISO 3166 code; anything with `region` is regional; `local …` puts a dot on the capital. National votes with `Mode` set to `indirect` get the indirect colour; indirect regional votes appear in the tooltip only.
+- Countries listed under `CONDITIONAL` in `sheet.js` (currently Ukraine) get their own pattern, legend entry and note. They switch to the normal colour once a national vote there is marked `Confirmed`.
 - Referendums are left out.
 - By-elections and single seats appear in the tooltips but don't colour an area.
 - Second rounds appear once their date is confirmed.

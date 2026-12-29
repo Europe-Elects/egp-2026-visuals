@@ -2,7 +2,7 @@ name,country,type,x,y,point_x,point_y
 France,France,President,380.0,746.4,,
 Finland,Finland,National parliament,763.9,228.2,,
 Poland,Poland,National parliament,713.0,575.9,,
-Ukraine,Ukraine,National parliament,961.6,623.1,,
+Ukraine,Ukraine,National parliament,961.6,623.1,961.6,623.1
 Spain,Spain,Regional parliament,220.6,945.0,,
 Netherlands,Netherlands,Regional parliament|National parliament,377.3,487.5,460.0,566.0
 Northern Ireland,United Kingdom,Regional parliament,185.5,382.3,246.8,479.0
